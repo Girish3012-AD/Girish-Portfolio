@@ -432,5 +432,80 @@
       "whatIWouldChange": "Add end-to-end Playwright tests covering RBAC policy enforcement."
     },
     "stack": ["Next.js 15", "TypeScript", "Tailwind v4", "Supabase", "Cloudflare Pages"]
+  },
+  {
+    "slug": "ai-os",
+    "title": "AI-OS — Artificial Intelligence Operating System",
+    "shortTitle": "AI-OS",
+    "featured": false,
+    "category": "Data/ML",
+    "track": "AI Systems / Agentic Architecture / Full-Stack Engineering",
+    "year": "2026",
+    "statusLabel": "Fully-local, zero-API-key runtime",
+    "verificationStatus": "CONFIRMED",
+    "summary": "Engineered a locally-run operating system for autonomous agents combining a core kernel/runtime, a WebSocket-bridged VS Code extension, and a Vite dashboard UI with no external API keys required.",
+    "headlineMetric": "Fully-local, zero-API-key runtime · 2 Active Engines (LearnOS, EngineerOS) + 2 Beta (ResearchOS, CareerOS)",
+    "repoUrl": "https://github.com/Girish3012-AD/My-Personal-Agent",
+    "liveDemoUrl": "",
+    "docsUrl": "",
+    "tags": ["Node.js 22+", "TypeScript", "WebSockets", "Vite"],
+    "hasAmsExplorer": false,
+    "caseStudy": {
+      "problem": "Autonomous agent workflows typically depend on cloud API keys, brittle scripts, and disconnected UIs.",
+      "objective": "Provide a fully local, zero-API-key operating system coordinating an agent kernel, runtime orchestration, editor integration, and a live browser dashboard.",
+      "contribution": "Engineered the core kernel and runtime engines, the port 8081 WebSocket VS Code BridgeProxy extension, the Vite dashboard UI, and automated health checks.",
+      "data": "Backed by an in-process MemoryService and lazy-loaded JSON KnowledgeService across 2 Active Engines (LearnOS, EngineerOS), 2 Beta Engines (ResearchOS, CareerOS), and 1 planned stub (StartupOS).",
+      "approach": "Built a three-part offline ecosystem: (1) a core kernel (InputProcessor, IntentAnalyzer, PlanningManager, ExecutionCoordinator, ValidationManager) and runtime engines (TaskRouter, ExecutionPlanner, ResultAggregator, CircuitBreaker); (2) a VS Code extension proxying editor commands over a port 8081 WebSocket BridgeProxy; and (3) a Vite dashboard (localhost:5173) backed by in-process MemoryService and lazy-loaded JSON KnowledgeService.",
+      "architecture": "Vite Dashboard (localhost:5173) + VS Code Extension (port 8081 WebSocket BridgeProxy) ↔ Core Kernel (InputProcessor, IntentAnalyzer, PlanningManager, ExecutionCoordinator, ValidationManager) ↔ Runtime Engines (TaskRouter, ExecutionPlanner, ResultAggregator, CircuitBreaker) + MemoryService / JSON KnowledgeService.",
+      "workflow": "Accept command from Vite dashboard or VS Code BridgeProxy → process & analyze intent → plan and coordinate runtime task execution with CircuitBreaker protection → validate & aggregate structured outputs.",
+      "features": [
+        "LearnOS (Active): CurriculumGenerator, ConceptTeacher, PracticeSynthesizer, MasteryAssessor → JSON syllabus & progress view",
+        "EngineerOS (Active): ArchitecturePlanner, CodeSynthesizer, QualityReviewer, DeploymentPlanner → source files & quality report",
+        "ResearchOS & CareerOS (Beta); StartupOS (Planned stub)",
+        "VS Code extension proxying editor commands over a port 8081 WebSocket BridgeProxy",
+        "Verified via automated subsystem health-check suite (npm test / node tests/verify_system_final.js)"
+      ],
+      "result": "LearnOS (Active) delivers CurriculumGenerator, ConceptTeacher, PracticeSynthesizer, MasteryAssessor → JSON syllabus & progress view; EngineerOS (Active) delivers ArchitecturePlanner, CodeSynthesizer, QualityReviewer, DeploymentPlanner → source files & quality report; ResearchOS & CareerOS in Beta; StartupOS (Planned stub). Verified via automated subsystem health-check suite (npm test / node tests/verify_system_final.js).",
+      "outcome": "Enables developers to run multi-agent learning, coding, and planning pipelines completely offline using one-click launchers (./start.sh, dashboard\\START.bat).",
+      "whatIWouldChange": "Graduate ResearchOS and CareerOS from Beta to active engines and expand StartupOS beyond its planned stub."
+    },
+    "stack": ["Node.js 22+", "TypeScript", "WebSockets", "Vite"]
+  },
+  {
+    "slug": "titanic-survival-prediction",
+    "title": "Titanic Survival Prediction",
+    "shortTitle": "Titanic ML",
+    "featured": false,
+    "category": "Data/ML",
+    "track": "Machine Learning / Data Science / Classification",
+    "year": "",
+    "statusLabel": "82.1% Test Accuracy · 77.6% F1-Score",
+    "verificationStatus": "CONFIRMED",
+    "summary": "Built an end-to-end binary classification pipeline predicting passenger survival on the Titanic dataset (891 passengers) with feature engineering, cross-validated tuning, and serialized inference.",
+    "headlineMetric": "82.1% Test Accuracy · 77.6% F1-Score (Tuned Random Forest)",
+    "repoUrl": "",
+    "liveDemoUrl": "",
+    "docsUrl": "",
+    "tags": ["Python", "Scikit-Learn", "Pandas", "Joblib"],
+    "hasAmsExplorer": false,
+    "caseStudy": {
+      "problem": "Predict binary passenger survival from demographic and travel features while achieving >80% test accuracy and balancing precision/recall via F1-score.",
+      "objective": "Engineer domain features, compare classical classification models on stratified splits, tune hyperparameters via F1-optimized cross-validation, and serialize a leak-free inference pipeline.",
+      "contribution": "Built the EDA, feature engineering, preprocessing pipeline, cross-validated model benchmarking, joblib serialization, and Python/CLI inference script.",
+      "data": "Titanic dataset (891 passengers) split with stratified 80/20 train/test partitioning (random_state=42). Key EDA findings: 74% female vs. 19% male survival; 63% (1st class) vs. 47% (2nd) vs. 24% (3rd).",
+      "approach": "Applied median imputation (Age) and mode imputation (Embarked), OneHotEncoder for categoricals, StandardScaler for numericals, and stratified 80/20 splitting (random_state=42). Engineered family_size, is_alone, and age_group features. Compared Logistic Regression (79.8% acc), Decision Tree (76.5% acc), SVM (80.4% acc), and Random Forest (82.1% acc), then tuned Random Forest via 5-fold GridSearchCV optimizing F1-score.",
+      "architecture": "Titanic Dataset (891 passengers) → Feature Engineering (family_size, is_alone, age_group) → ColumnTransformer (Median/Mode Imputation, OneHotEncoder, StandardScaler) → 5-Fold GridSearchCV Tuned Random Forest Pipeline → joblib (models/titanic_survival_model.pkl) → src/predict.py.",
+      "workflow": "Load raw passenger data → engineer family_size, is_alone, and age_group → fit leak-free Scikit-Learn Pipeline with 5-fold GridSearchCV (F1) → serialize to models/titanic_survival_model.pkl → run inference via src/predict.py.",
+      "features": [
+        "Engineered family_size, is_alone, and age_group features inside a leak-free Scikit-Learn Pipeline",
+        "Compared Logistic Regression (79.8% acc), Decision Tree (76.5% acc), SVM (80.4% acc), and Random Forest (82.1% acc)",
+        "5-fold GridSearchCV optimizing F1-score (81.3% precision, 74.2% recall, 77.6% F1-score; Confusion Matrix: 95 TN, 12 FP, 20 FN, 52 TP)",
+        "Serialized with joblib (models/titanic_survival_model.pkl) and exposed via CLI/Python inference script (src/predict.py)"
+      ],
+      "result": "Tuned Random Forest achieved 82.1% accuracy, 81.3% precision, 74.2% recall, and 77.6% F1-score (Confusion Matrix: 95 TN, 12 FP, 20 FN, 52 TP). Key EDA findings: 74% female vs. 19% male survival; 63% (1st class) vs. 47% (2nd) vs. 24% (3rd).",
+      "outcome": "Packaged preprocessing + model inside a single leak-free Scikit-Learn Pipeline, serialized with joblib (models/titanic_survival_model.pkl), and exposed via a CLI/Python inference script (src/predict.py).",
+      "whatIWouldChange": "Evaluate gradient-boosted ensembles alongside probability calibration and add automated schema-validation tests for src/predict.py."
+    },
+    "stack": ["Python", "Scikit-Learn", "Pandas", "Joblib"]
   }
 ]

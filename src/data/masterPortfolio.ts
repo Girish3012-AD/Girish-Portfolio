@@ -71,6 +71,7 @@ export interface UnifiedProject {
   title: string;
   shortTitle: string;
   category: "Data/ML" | "Web" | "i Labs";
+  sectionGroup: "primary" | "more";
   track: string;
   year: string;
   headlineMetric: string;
@@ -165,7 +166,7 @@ export const MASTER_HERO_METRICS = [
   { value: "0.86", label: "ROC-AUC (Churn Pipeline)" },
   { value: "439", label: "GIS Tests (SATQuery AI)" },
   { value: "221", label: "Python Tests (AureoleBI)" },
-  { value: "12", label: "Cataloged Builds & Products" },
+  { value: "14", label: "Cataloged Builds & Products" },
 ] as const;
 
 export const MASTER_ABOUT_FACTS = [
@@ -220,6 +221,7 @@ const baseUnifiedProjects: UnifiedProject[] = rawProjects.map((p) => {
     title: p.title,
     shortTitle: p.shortTitle,
     category: p.slug === "i-labs-initiatives" ? "i Labs" : p.category,
+    sectionGroup: "more",
     track: p.track,
     year: p.year,
     headlineMetric: p.headlineMetric,
@@ -251,6 +253,7 @@ const nirmaanEntry: UnifiedProject = {
   title: "Nirmaan Website",
   shortTitle: "Nirmaan",
   category: "i Labs",
+  sectionGroup: "more",
   track: "Organizational Website · i Labs",
   year: "2025–2026",
   headlineMetric: "i Labs Product · Private Repo",
@@ -279,6 +282,7 @@ const ssmEntry: UnifiedProject = {
   title: "Management Software SSM",
   shortTitle: "SSM App",
   category: "i Labs",
+  sectionGroup: "primary",
   track: "Operations & Admin Software · i Labs",
   year: "2026",
   headlineMetric: "Commercial Operations · i Labs",
@@ -303,26 +307,39 @@ const ssmEntry: UnifiedProject = {
   },
 };
 
-// Reorder cleanly so spotlight & top verified builds appear first, followed by all remaining projects (zero dropped)
-const ORDER = [
+// Reorder cleanly so spotlight & flagship builds appear in the primary grid, followed by secondary builds under "More Projects"
+const PRIMARY_ORDER = [
   "aureolebi",
   "customer-churn-retention",
   "satquery-ai",
   "graphguard-ai",
   "academic-management-system",
   "management-software-ssm",
+] as const;
+
+const MORE_ORDER = [
+  "ai-os",
+  "titanic-survival-prediction",
   "digital-complaint-box",
   "mock-interviewer",
   "resumeforge",
   "shirpur-com-local-market",
   "creatorhub",
   "nirmaan-website",
-];
+] as const;
+
+const PRIMARY_SLUGS = new Set<string>(PRIMARY_ORDER);
+const ORDER = [...PRIMARY_ORDER, ...MORE_ORDER];
 
 const allBySlug = new Map<string, UnifiedProject>();
 baseUnifiedProjects
   .filter((p) => p.slug !== "i-labs-initiatives")
-  .forEach((p) => allBySlug.set(p.slug, p));
+  .forEach((p) =>
+    allBySlug.set(p.slug, {
+      ...p,
+      sectionGroup: PRIMARY_SLUGS.has(p.slug) ? "primary" : "more",
+    })
+  );
 allBySlug.set(nirmaanEntry.slug, nirmaanEntry);
 allBySlug.set(ssmEntry.slug, ssmEntry);
 

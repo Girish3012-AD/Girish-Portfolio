@@ -3,6 +3,8 @@ import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
   Cpu,
   Database,
   SendHorizontal,
@@ -43,6 +45,150 @@ function buildCurvePath(from: PipelineNode, to: PipelineNode): string {
   return `M ${from.x} ${from.y} C ${mx} ${from.y}, ${mx} ${to.y}, ${to.x} ${to.y}`;
 }
 
+function ProjectCatalogCard({
+  project,
+  idx,
+  animateOnMount = false,
+  onOpenDetails,
+}: {
+  project: UnifiedProject;
+  idx: number;
+  animateOnMount?: boolean;
+  onOpenDetails: (project: UnifiedProject) => void;
+}) {
+  const motionProps = animateOnMount
+    ? {
+        initial: { opacity: 0, y: 12 },
+        animate: { opacity: 1, y: 0 },
+      }
+    : {
+        initial: { opacity: 0, y: 18 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.1 },
+      };
+
+  return (
+    <motion.article
+      {...motionProps}
+      transition={{ duration: 0.35, delay: (idx % 3) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+      className="glass-card flex flex-col justify-between rounded-2xl p-5 min-w-0"
+    >
+      <div className="min-w-0">
+        <div className="flex items-start justify-between gap-2">
+          <span
+            className="font-mono text-[10px] uppercase tracking-[0.16em]"
+            style={{ color: "var(--accent-text)" }}
+          >
+            {[project.category, project.year].filter(Boolean).join(" · ")}
+          </span>
+          <span
+            className="font-mono text-[9px] uppercase tracking-[0.12em] rounded px-1.5 py-0.5 shrink-0"
+            style={{
+              border: "1px solid var(--border-subtle)",
+              color:
+                project.verificationStatus === "CONFIRMED"
+                  ? "var(--ink-secondary)"
+                  : "var(--accent-text)",
+            }}
+          >
+            {project.verificationStatus === "CONFIRMED" ? "Verified" : "In Progress"}
+          </span>
+        </div>
+
+        {project.imageUrl && (
+          <button
+            type="button"
+            onClick={() => onOpenDetails(project)}
+            className="mt-3 block w-full overflow-hidden rounded-xl aspect-[16/9] cursor-pointer"
+            style={{
+              border: "1px solid var(--border-subtle)",
+              backgroundColor: "var(--bg-surface)",
+            }}
+          >
+            <img
+              src={project.imageUrl}
+              alt={project.imageAlt ?? project.title}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
+            />
+          </button>
+        )}
+
+        <h4
+          className="mt-3 font-display text-xl font-bold uppercase tracking-[0.03em] leading-snug break-words"
+          style={{ color: "var(--ink)" }}
+        >
+          {project.title}
+        </h4>
+
+        <p
+          className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] break-words"
+          style={{ color: "var(--ink-dim)" }}
+        >
+          {project.headlineMetric}
+        </p>
+
+        <p
+          className="mt-2.5 text-xs sm:text-[13px] leading-relaxed break-words"
+          style={{ color: "var(--ink-secondary)" }}
+        >
+          {project.summary}
+        </p>
+      </div>
+
+      <div className="mt-4 pt-3" style={{ borderTop: "1px solid var(--border-subtle)" }}>
+        <p
+          className="font-mono text-[10px] leading-relaxed break-words"
+          style={{ color: "var(--ink-muted)" }}
+        >
+          {project.tags.slice(0, 5).join(" · ")}
+        </p>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onOpenDetails(project)}
+            className="theme-btn-primary inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer"
+          >
+            <span>View Details</span>
+            <ArrowRight size={12} aria-hidden="true" />
+          </button>
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em]"
+              style={{
+                border: "1px solid var(--border-hairline)",
+                color: "var(--ink-secondary)",
+              }}
+            >
+              <span>GitHub Repo</span>
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          )}
+          {project.liveDemoUrl && (
+            <a
+              href={project.liveDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em]"
+              style={{
+                border: "1px solid var(--accent-border)",
+                color: "var(--accent-text)",
+              }}
+            >
+              <span>Live</span>
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 export function WorkBand() {
   const pipelineTrackRef = useRef<HTMLDivElement>(null);
   const floatTrackRef = useRef<HTMLDivElement>(null);
@@ -52,6 +198,7 @@ export function WorkBand() {
   const [activeNodeId, setActiveNodeId] = useState<NodeStageId>("engine");
   const [scrollStageIdx, setScrollStageIdx] = useState(1);
   const [filter, setFilter] = useState<FilterCategory>("All");
+  const [moreOpen, setMoreOpen] = useState(false);
   const [modalProject, setModalProject] = useState<UnifiedProject | null>(null);
   const [modalGalleryIdx, setModalGalleryIdx] = useState(0);
 
@@ -111,6 +258,8 @@ export function WorkBand() {
     filter === "All"
       ? MASTER_PROJECTS
       : MASTER_PROJECTS.filter((p) => p.category === filter);
+  const primaryProjects = filteredProjects.filter((p) => p.sectionGroup !== "more");
+  const moreProjects = filteredProjects.filter((p) => p.sectionGroup === "more");
 
   return (
     <section
@@ -626,131 +775,91 @@ export function WorkBand() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.4, delay: (idx % 3) * 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-card flex flex-col justify-between rounded-2xl p-5"
+        {primaryProjects.length > 0 && (
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {primaryProjects.map((project, idx) => (
+              <ProjectCatalogCard
+                key={project.id}
+                project={project}
+                idx={idx}
+                onOpenDetails={setModalProject}
+              />
+            ))}
+          </div>
+        )}
+
+        {moreProjects.length > 0 && (
+          <div
+            className="mt-8 rounded-2xl overflow-hidden backdrop-blur-md"
+            style={{
+              border: "1px solid var(--border-hairline)",
+              backgroundColor: "var(--glass-bg)",
+            }}
+          >
+            <button
+              type="button"
+              aria-expanded={moreOpen}
+              aria-controls="more-projects-panel"
+              onClick={() => setMoreOpen((prev) => !prev)}
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left transition-colors cursor-pointer hover:bg-white/[0.02]"
             >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <span
-                    className="font-mono text-[10px] uppercase tracking-[0.16em]"
-                    style={{ color: "var(--accent-text)" }}
-                  >
-                    {project.category} · {project.year}
-                  </span>
-                  <span
-                    className="font-mono text-[9px] uppercase tracking-[0.12em] rounded px-1.5 py-0.5 shrink-0"
-                    style={{
-                      border: "1px solid var(--border-subtle)",
-                      color:
-                        project.verificationStatus === "CONFIRMED"
-                          ? "var(--ink-secondary)"
-                          : "var(--accent-text)",
-                    }}
-                  >
-                    {project.verificationStatus === "CONFIRMED" ? "Verified" : "In Progress"}
-                  </span>
-                </div>
-
-                {project.imageUrl && (
-                  <button
-                    type="button"
-                    onClick={() => setModalProject(project)}
-                    className="mt-3 block w-full overflow-hidden rounded-xl aspect-[16/9] cursor-pointer"
-                    style={{
-                      border: "1px solid var(--border-subtle)",
-                      backgroundColor: "var(--bg-surface)",
-                    }}
-                  >
-                    <img
-                      src={project.imageUrl}
-                      alt={project.imageAlt ?? project.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
-                    />
-                  </button>
-                )}
-
-                <h4
-                  className="mt-3 font-display text-xl font-bold uppercase tracking-[0.03em] leading-snug"
+              <div className="min-w-0">
+                <p
+                  className="font-mono text-[10px] uppercase tracking-[0.2em]"
+                  style={{ color: "var(--accent-text)" }}
+                >
+                  MORE PROJECTS · {moreProjects.length}{" "}
+                  {moreProjects.length === 1 ? "BUILD" : "BUILDS"}
+                </p>
+                <p
+                  className="mt-1 font-display text-xl sm:text-2xl font-bold uppercase tracking-[0.03em]"
                   style={{ color: "var(--ink)" }}
                 >
-                  {project.title}
-                </h4>
-
-                <p
-                  className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em]"
-                  style={{ color: "var(--ink-dim)" }}
-                >
-                  {project.headlineMetric}
+                  Additional Systems, ML Pipelines &amp; Web Builds
                 </p>
-
                 <p
-                  className="mt-2.5 text-xs sm:text-[13px] leading-relaxed"
-                  style={{ color: "var(--ink-secondary)" }}
-                >
-                  {project.summary}
-                </p>
-              </div>
-
-              <div className="mt-4 pt-3" style={{ borderTop: "1px solid var(--border-subtle)" }}>
-                <p
-                  className="font-mono text-[10px] leading-relaxed"
+                  className="mt-0.5 text-xs sm:text-[13px] leading-relaxed break-words"
                   style={{ color: "var(--ink-muted)" }}
                 >
-                  {project.tags.slice(0, 5).join(" · ")}
+                  {moreProjects.map((p) => p.shortTitle).join(" · ")}
                 </p>
-
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setModalProject(project)}
-                    className="theme-btn-primary inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer"
-                  >
-                    <span>Details</span>
-                    <ArrowRight size={12} aria-hidden="true" />
-                  </button>
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[34px] items-center gap-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em]"
-                      style={{
-                        border: "1px solid var(--border-hairline)",
-                        color: "var(--ink-secondary)",
-                      }}
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight size={12} aria-hidden="true" />
-                    </a>
-                  )}
-                  {project.liveDemoUrl && (
-                    <a
-                      href={project.liveDemoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[34px] items-center gap-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em]"
-                      style={{
-                        border: "1px solid var(--accent-border)",
-                        color: "var(--accent-text)",
-                      }}
-                    >
-                      <span>Live</span>
-                      <ArrowUpRight size={12} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
               </div>
-            </motion.article>
-          ))}
-        </div>
+
+              <span
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em]"
+                style={{
+                  border: "1px solid var(--border-hairline)",
+                  color: "var(--ink-secondary)",
+                }}
+              >
+                <span>{moreOpen ? "Hide" : "Explore"}</span>
+                {moreOpen ? (
+                  <ChevronUp size={14} aria-hidden="true" />
+                ) : (
+                  <ChevronDown size={14} aria-hidden="true" />
+                )}
+              </span>
+            </button>
+
+            {moreOpen && (
+              <div
+                id="more-projects-panel"
+                className="grid grid-cols-1 gap-5 p-5 sm:p-6 md:grid-cols-2 lg:grid-cols-3"
+                style={{ borderTop: "1px solid var(--border-subtle)" }}
+              >
+                {moreProjects.map((project, idx) => (
+                  <ProjectCatalogCard
+                    key={project.id}
+                    project={project}
+                    idx={idx}
+                    animateOnMount
+                    onOpenDetails={setModalProject}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Rich Case-Study Modal (Preserving Every Case Study Detail + Multi-Image Gallery) */}
@@ -877,38 +986,44 @@ export function WorkBand() {
               <div className="mt-6 space-y-4">
                 {(
                   [
-                    ["01 · Problem", modalProject.caseStudy.problem],
-                    ["02 · Data & Scope", modalProject.caseStudy.data],
-                    ["03 · Approach", modalProject.caseStudy.approach],
+                    ["Problem", modalProject.caseStudy.problem],
+                    ["Data & Scope", modalProject.caseStudy.data],
+                    ["Method & Approach", modalProject.caseStudy.approach],
                     modalProject.caseStudy.architecture
-                      ? ["04 · Architecture", modalProject.caseStudy.architecture]
+                      ? ["Architecture", modalProject.caseStudy.architecture]
                       : null,
-                    ["05 · Result & Evidence", modalProject.caseStudy.result],
+                    ["Result & Evidence", modalProject.caseStudy.result],
+                    modalProject.caseStudy.outcome
+                      ? ["Action & Outcome", modalProject.caseStudy.outcome]
+                      : null,
                     modalProject.caseStudy.limitations
-                      ? ["06 · Limitations", modalProject.caseStudy.limitations]
+                      ? ["Limitations", modalProject.caseStudy.limitations]
                       : null,
-                    ["07 · Next Steps", modalProject.caseStudy.whatIWouldChange],
+                    ["Next Steps", modalProject.caseStudy.whatIWouldChange],
                   ].filter(Boolean) as Array<[string, string]>
-                ).map(([label, text]) => (
-                  <div
-                    key={label}
-                    className="pb-3.5 last:pb-0"
-                    style={{ borderBottom: "1px solid var(--border-subtle)" }}
-                  >
-                    <h4
-                      className="font-mono text-[11px] uppercase tracking-[0.2em]"
-                      style={{ color: "var(--accent-text)" }}
+                ).map(([label, text], index) => {
+                  const numberedLabel = `${String(index + 1).padStart(2, "0")} · ${label}`;
+                  return (
+                    <div
+                      key={label}
+                      className="pb-3.5 last:pb-0"
+                      style={{ borderBottom: "1px solid var(--border-subtle)" }}
                     >
-                      {label}
-                    </h4>
-                    <p
-                      className="mt-1 text-sm leading-relaxed"
-                      style={{ color: "var(--ink-secondary)" }}
-                    >
-                      {text}
-                    </p>
-                  </div>
-                ))}
+                      <h4
+                        className="font-mono text-[11px] uppercase tracking-[0.2em]"
+                        style={{ color: "var(--accent-text)" }}
+                      >
+                        {numberedLabel}
+                      </h4>
+                      <p
+                        className="mt-1 text-sm leading-relaxed break-words"
+                        style={{ color: "var(--ink-secondary)" }}
+                      >
+                        {text}
+                      </p>
+                    </div>
+                  );
+                })}
 
                 {modalProject.caseStudy.features && modalProject.caseStudy.features.length > 0 && (
                   <div className="pt-1">
@@ -916,17 +1031,17 @@ export function WorkBand() {
                       className="font-mono text-[11px] uppercase tracking-[0.2em]"
                       style={{ color: "var(--accent-text)" }}
                     >
-                      Key Features
+                      Key Features &amp; Modules
                     </h4>
                     <ul className="mt-2 space-y-1 text-sm" style={{ color: "var(--ink-secondary)" }}>
                       {modalProject.caseStudy.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2">
+                        <li key={feat} className="flex items-start gap-2 break-words">
                           <span
                             className="mt-1.5 h-1.5 w-1.5 rounded-full shrink-0"
                             style={{ backgroundColor: "var(--accent)" }}
                             aria-hidden="true"
                           />
-                          <span>{feat}</span>
+                          <span className="min-w-0 break-words">{feat}</span>
                         </li>
                       ))}
                     </ul>

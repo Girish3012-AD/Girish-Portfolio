@@ -47,7 +47,7 @@ export const PORTFOLIO_PROFILE = {
   bio: "B.Tech CSE (Data Science) student who builds predictive pipelines, geospatial AI systems, and production web tools grounded in honest data.",
   location: "SHIRPUR, MAHARASHTRA, INDIA",
   locationPlain: "Shirpur, Maharashtra, India (Open to relocate)",
-  email: "prakashmahajan075@gmail.com",
+  email: "gpmahajan075@gmail.com",
   institution: "R.C. Patel Institute of Technology (RCPIT), DBATU",
   degree: "B.Tech CSE (Data Science), RCPIT / DBATU (2024–2028)",
   portraitUrl: `${import.meta.env.BASE_URL}assets/aistudio/1000085383__2__b3cc7293.jpg`,
@@ -163,6 +163,20 @@ export const FEATURED_WORK: FeaturedWorkItem[] = [
 ];
 
 export const MORE_PROJECTS: SecondaryWorkItem[] = [
+  {
+    id: "ai-os",
+    title: "AI-OS — Artificial Intelligence Operating System",
+    stack: "Node.js 22+ · TypeScript · WebSockets · Vite",
+    summary:
+      "Locally-run operating system for autonomous agents combining a core kernel/runtime, a port 8081 WebSocket-bridged VS Code extension, and a Vite dashboard UI with no external API keys required.",
+  },
+  {
+    id: "titanic-survival-prediction",
+    title: "Titanic Survival Prediction",
+    stack: "Python · Scikit-Learn · Pandas · Joblib",
+    summary:
+      "End-to-end binary classification pipeline predicting passenger survival on the Titanic dataset (891 passengers) reaching 82.1% accuracy and 77.6% F1-score with a tuned Random Forest pipeline.",
+  },
   {
     id: "digital-complaint-box",
     title: "Digital Complaint Box",

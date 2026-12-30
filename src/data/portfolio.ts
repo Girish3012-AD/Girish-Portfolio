@@ -22,6 +22,7 @@ export interface ProjectCaseStudy {
   workflow?: string;
   features?: string[];
   result: string;
+  outcome?: string;
   challenges?: string;
   solutions?: string;
   limitations?: string;
