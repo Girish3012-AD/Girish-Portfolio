@@ -206,31 +206,31 @@ export function CrimsonHero({ onViewWork, onContact }: CrimsonHeroProps) {
               transition={{ duration: 0.7, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
               className="hidden sm:flex lg:col-span-4 justify-start lg:justify-end will-change-transform"
             >
-              <div className="glass-card relative w-[215px] lg:w-[258px] overflow-hidden rounded-2xl p-2.5">
+              <div className="glass-card relative w-[225px] lg:w-[270px] overflow-hidden rounded-2xl p-2.5">
                 {!imgFailed ? (
                   <div
-                    className="relative overflow-hidden rounded-xl aspect-[3/4]"
-                    style={{ backgroundColor: "var(--bg-surface)" }}
+                    className="relative overflow-hidden rounded-xl aspect-square"
+                    style={{ backgroundColor: "#ffffff" }}
                   >
                     <img
                       src={MASTER_PROFILE.portraitUrl}
                       alt={`Portrait of ${MASTER_PROFILE.fullName}`}
                       className="h-full w-full object-cover object-top"
-                      width={208}
-                      height={288}
+                      width={940}
+                      height={908}
                       loading="eager"
                       decoding="sync"
                       referrerPolicy="no-referrer"
                       onError={() => setImgFailed(true)}
                     />
                     <div
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent"
                       aria-hidden="true"
                     />
                   </div>
                 ) : (
                   <div
-                    className="flex aspect-[3/4] w-full items-center justify-center rounded-xl font-display text-5xl font-extrabold"
+                    className="flex aspect-square w-full items-center justify-center rounded-xl font-display text-5xl font-extrabold"
                     style={{ backgroundColor: "var(--bg-surface)", color: "var(--ink)" }}
                   >
                     GM<span style={{ color: "var(--accent)" }}>.</span>

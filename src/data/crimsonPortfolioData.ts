@@ -50,7 +50,7 @@ export const PORTFOLIO_PROFILE = {
   email: "gpmahajan075@gmail.com",
   institution: "R.C. Patel Institute of Technology (RCPIT), DBATU",
   degree: "B.Tech CSE (Data Science), RCPIT / DBATU (2024–2028)",
-  portraitUrl: `${import.meta.env.BASE_URL}assets/aistudio/1000085383__2__b3cc7293.jpg`,
+  portraitUrl: `${import.meta.env.BASE_URL}assets/aistudio/hero_portrait_illustrated.jpg`,
   copyrightYear: 2026,
 } as const;
 
