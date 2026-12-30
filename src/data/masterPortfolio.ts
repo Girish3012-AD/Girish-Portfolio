@@ -225,6 +225,27 @@ const PROJECT_MEDIA_MAP: Record<
     imageAlt:
       "InterviewOS Live Mock Interview Simulator showing Job Description and Your Resume inputs and Analyze & Create Interview Plan button",
   },
+  resumeforge: {
+    imageUrl: `${BASE}assets/aistudio/resumeforge_dashboard.png`,
+    imageAlt:
+      "ResumeForge career intelligence dashboard showing Overview, My Resumes, Job Descriptions, usage stats, and quick actions",
+    gallery: [
+      {
+        src: `${BASE}assets/aistudio/resumeforge_dashboard.png`,
+        alt: "ResumeForge career intelligence dashboard showing Resumes, Job Descriptions, Plan usage, and quick actions",
+        title: "Career Intelligence Dashboard",
+        caption:
+          "Authenticated dashboard managing resumes, job description analysis, and PDF export actions.",
+      },
+      {
+        src: `${BASE}assets/aistudio/resumeforge_landing.png`,
+        alt: "ResumeForge landing page showcasing Multiple Resumes, Live Preview, PDF Export, and Pro Plans",
+        title: "Landing & Feature Overview",
+        caption:
+          "ResumeForge interface highlighting ATS-friendly editing, live preview, and one-click PDF export.",
+      },
+    ],
+  },
 };
 
 const rawProjects = (projectsJson as ProjectItem[]).map((p) =>
@@ -423,6 +444,15 @@ export const FLOATING_SHOWCASE_FRAMES: FloatingShowcaseFrame[] = [
     metric: "STAR Scorecard Simulator",
     imageUrl: `${BASE}assets/aistudio/mock_interviewer_ui.png`,
     imageAlt: "InterviewOS Live Mock Interview Simulator interface",
+  },
+  {
+    id: "frame-resumeforge",
+    projectSlug: "resumeforge",
+    title: "ResumeForge (ATS Generator)",
+    badge: "FASTAPI · WEASYPRINT",
+    metric: "Live Preview & PDF Export",
+    imageUrl: `${BASE}assets/aistudio/resumeforge_dashboard.png`,
+    imageAlt: "ResumeForge career intelligence dashboard",
   },
   {
     id: "frame-aureole-1",
