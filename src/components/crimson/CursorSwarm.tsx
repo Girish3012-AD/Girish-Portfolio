@@ -232,32 +232,6 @@ export function CursorSwarm() {
       className="fixed inset-0 z-[1] overflow-hidden pointer-events-none no-print"
       aria-hidden="true"
     >
-      {/* Subtle wireframe bounding box indicators */}
-      <div
-        className="hidden lg:flex items-center gap-1.5 absolute top-[12%] left-[5%] px-2 py-0.5 border border-dashed font-mono text-[10px]"
-        style={{
-          borderColor: "var(--border-strong)",
-          backgroundColor: "var(--glass-bg)",
-          color: "var(--ink-muted)",
-        }}
-      >
-        <span>Hero</span>
-        <span style={{ color: "var(--ink-dim)" }}>·</span>
-        <span className="tabular-nums">1440×820</span>
-      </div>
-      <div
-        className="hidden lg:flex items-center gap-1.5 absolute top-[11%] right-[5%] px-2 py-0.5 border border-dashed font-mono text-[10px]"
-        style={{
-          borderColor: "var(--border-strong)",
-          backgroundColor: "var(--glass-bg)",
-          color: "var(--ink-muted)",
-        }}
-      >
-        <span>Menu</span>
-        <span style={{ color: "var(--ink-dim)" }}>·</span>
-        <span className="tabular-nums">89×14</span>
-      </div>
-
       {SWARM_AGENTS.map((agent) => (
         <PointerNode key={agent.id} agent={agent} mx={mx} my={my} isLight={isLight} />
       ))}
