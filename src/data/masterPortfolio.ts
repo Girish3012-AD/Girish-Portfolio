@@ -215,6 +215,11 @@ const PROJECT_MEDIA_MAP: Record<
     imageAlt:
       "AI-OS Multi-Agent Control Center showing EngineerOS AST Loop Complexity, Security Scanner & Architecture Planner, and BridgeProxy Live WebSocket Stream",
   },
+  "shirpur-com-local-market": {
+    imageUrl: `${BASE}assets/aistudio/shirpur_com_town_os.jpg`,
+    imageAlt:
+      "Shirpur.com Town OS web app showing Discovery, Directory, One Door, Rooms, Communities sidebar, and All Services directory listings",
+  },
 };
 
 const rawProjects = (projectsJson as ProjectItem[]).map((p) =>
@@ -395,6 +400,15 @@ export const FLOATING_SHOWCASE_FRAMES: FloatingShowcaseFrame[] = [
     metric: "LearnOS & EngineerOS + WS Bridge",
     imageUrl: `${BASE}assets/aistudio/aios_control_center.jpg`,
     imageAlt: "AI-OS Multi-Agent Control Center with EngineerOS and BridgeProxy Live WebSocket Stream",
+  },
+  {
+    id: "frame-shirpur",
+    projectSlug: "shirpur-com-local-market",
+    title: "Shirpur.com (Town OS)",
+    badge: "COMMUNITY UTILITY",
+    metric: "Local Services & Directory",
+    imageUrl: `${BASE}assets/aistudio/shirpur_com_town_os.jpg`,
+    imageAlt: "Shirpur.com Town OS directory and local services interface",
   },
   {
     id: "frame-aureole-1",
