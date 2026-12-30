@@ -220,6 +220,11 @@ const PROJECT_MEDIA_MAP: Record<
     imageAlt:
       "Shirpur.com Town OS web app showing Discovery, Directory, One Door, Rooms, Communities sidebar, and All Services directory listings",
   },
+  "mock-interviewer": {
+    imageUrl: `${BASE}assets/aistudio/mock_interviewer_ui.png`,
+    imageAlt:
+      "InterviewOS Live Mock Interview Simulator showing Job Description and Your Resume inputs and Analyze & Create Interview Plan button",
+  },
 };
 
 const rawProjects = (projectsJson as ProjectItem[]).map((p) =>
@@ -409,6 +414,15 @@ export const FLOATING_SHOWCASE_FRAMES: FloatingShowcaseFrame[] = [
     metric: "Local Services & Directory",
     imageUrl: `${BASE}assets/aistudio/shirpur_com_town_os.jpg`,
     imageAlt: "Shirpur.com Town OS directory and local services interface",
+  },
+  {
+    id: "frame-mock-interviewer",
+    projectSlug: "mock-interviewer",
+    title: "MockInterviewer (InterviewOS)",
+    badge: "GEMINI XPRIZE",
+    metric: "STAR Scorecard Simulator",
+    imageUrl: `${BASE}assets/aistudio/mock_interviewer_ui.png`,
+    imageAlt: "InterviewOS Live Mock Interview Simulator interface",
   },
   {
     id: "frame-aureole-1",
