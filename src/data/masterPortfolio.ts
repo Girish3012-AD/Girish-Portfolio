@@ -210,6 +210,11 @@ const PROJECT_MEDIA_MAP: Record<
     imageAlt:
       "ST-GNN Fraud Topology and AML dashboard showing interactive Graph Topology, Mule Ring and CoinJoin risk nodes, and Identified Fraud Topologies panel",
   },
+  "ai-os": {
+    imageUrl: `${BASE}assets/aistudio/aios_control_center.jpg`,
+    imageAlt:
+      "AI-OS Multi-Agent Control Center showing EngineerOS AST Loop Complexity, Security Scanner & Architecture Planner, and BridgeProxy Live WebSocket Stream",
+  },
 };
 
 const rawProjects = (projectsJson as ProjectItem[]).map((p) =>
@@ -381,6 +386,15 @@ export const FLOATING_SHOWCASE_FRAMES: FloatingShowcaseFrame[] = [
     metric: "Graph Topology & Ring Detection",
     imageUrl: `${BASE}assets/aistudio/graphguard_stgnn_aml_dashboard.png`,
     imageAlt: "ST-GNN Fraud Topology and AML interactive graph dashboard",
+  },
+  {
+    id: "frame-aios",
+    projectSlug: "ai-os",
+    title: "AI-OS Multi-Agent Control Center",
+    badge: "LOCAL · ZERO API KEY",
+    metric: "LearnOS & EngineerOS + WS Bridge",
+    imageUrl: `${BASE}assets/aistudio/aios_control_center.jpg`,
+    imageAlt: "AI-OS Multi-Agent Control Center with EngineerOS and BridgeProxy Live WebSocket Stream",
   },
   {
     id: "frame-aureole-1",
