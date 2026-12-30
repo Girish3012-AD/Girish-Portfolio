@@ -205,6 +205,11 @@ const PROJECT_MEDIA_MAP: Record<
     imageAlt:
       "SATQuery AI live execution view with interactive Leaflet map and SAR evidence panel",
   },
+  "graphguard-ai": {
+    imageUrl: `${BASE}assets/aistudio/graphguard_stgnn_aml_dashboard.png`,
+    imageAlt:
+      "ST-GNN Fraud Topology and AML dashboard showing interactive Graph Topology, Mule Ring and CoinJoin risk nodes, and Identified Fraud Topologies panel",
+  },
 };
 
 const rawProjects = (projectsJson as ProjectItem[]).map((p) =>
@@ -367,6 +372,15 @@ export const FLOATING_SHOWCASE_FRAMES: FloatingShowcaseFrame[] = [
     metric: "439 Passing Tests",
     imageUrl: `${BASE}assets/aistudio/Screenshot_2026-12-24_102239_48c797b4.png`,
     imageAlt: "SATQuery AI interactive map and SAR evidence panel",
+  },
+  {
+    id: "frame-graphguard",
+    projectSlug: "graphguard-ai",
+    title: "GraphGuard AI · ST-GNN AML",
+    badge: "ONNX ARM · MEMGRAPH",
+    metric: "Graph Topology & Ring Detection",
+    imageUrl: `${BASE}assets/aistudio/graphguard_stgnn_aml_dashboard.png`,
+    imageAlt: "ST-GNN Fraud Topology and AML interactive graph dashboard",
   },
   {
     id: "frame-aureole-1",

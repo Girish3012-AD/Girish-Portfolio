@@ -130,6 +130,8 @@ export const FEATURED_WORK: FeaturedWorkItem[] = [
     summary:
       "High-throughput AI system engineered and deployed efficiently on resource-constrained ARM infrastructure.",
     tags: ["Python", "FastAPI", "ML Systems", "ARM"],
+    imageUrl: `${import.meta.env.BASE_URL}assets/aistudio/graphguard_stgnn_aml_dashboard.png`,
+    imageAlt: "ST-GNN Fraud Topology and AML dashboard showing Graph Topology and Identified Fraud Topologies",
     breakdown: {
       problem:
         "Serve low-latency machine learning inference at steady throughput without relying on expensive GPU cloud instances.",
