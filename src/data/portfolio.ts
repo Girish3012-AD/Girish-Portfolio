@@ -172,7 +172,7 @@ export const SITE_PROFILE = {
   email: "gpmahajan075@gmail.com",
   githubHandle: "Girish3012-AD",
   githubUrl: "https://github.com/Girish3012-AD",
-  pagesUrl: "https://girish3012-ad.github.io/MyPortfolio/",
+  pagesUrl: "https://girish3012-ad.github.io/Girish-Portfolio/",
   heroPortrait: `${import.meta.env.BASE_URL}assets/aistudio/1000085383__2__b3cc7293.jpg`,
   journeyIllustration: journeyArtifactSketch,
 } as const;
